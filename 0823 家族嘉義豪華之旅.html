@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2025 家族嘉義豪華之旅</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Harmony -->
+    <!-- Application Structure Plan: The SPA is designed with a clear, sequential flow mirroring the two-day trip. It features a sticky header for navigation to each day, followed by dedicated sections for Day 1 and Day 2. Each day's activities are presented chronologically with detailed cards for each event (e.g., meals, hotel check-in, activities). Interactive elements like expandable sections for hotel activities and evening options enhance clarity without overwhelming the user. This structure prioritizes easy digestibility and scannability, allowing family members to quickly grasp the day's plan and relevant details. -->
+    <!-- Visualization & Content Choices:
+        - Report Info: Daily itinerary (times, activities, locations). -> Goal: Inform & Organize. -> Viz/Presentation: Chronological sectioning with detail cards. -> Interaction: Expandable sections for activity options. -> Justification: Clear and easy to follow, allowing users to focus on specific time slots. -> Library/Method: Vanilla JS + Tailwind CSS.
+        - Report Info: Key reminders for kids/travel. -> Goal: Inform. -> Viz/Presentation: Highlighted information box. -> Interaction: None. -> Justification: Ensures critical advice stands out. -> Library/Method: Tailwind CSS.
+        - No charts or complex visualizations needed as the report is purely an itinerary, not data-driven analysis. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: #FDFBF8;
+            color: #4A4A4A;
+        }
+        .scroll-mt-24 { /* Adjust for sticky header height */
+            scroll-margin-top: 6rem; /* Tailwind h-24 if header is large, adjust as needed */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/90 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <div class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl md:text-3xl font-bold text-[#A88B79] mb-2 md:mb-0">家族嘉義豪華之旅 2025</h1>
+            <nav class="flex space-x-4 md:space-x-8 text-gray-600">
+                <a href="#day1" class="hover:text-[#A88B79] transition-colors font-medium">第一天行程</a>
+                <a href="#day2" class="hover:text-[#A88B79] transition-colors font-medium">第二天行程</a>
+                <a href="#tips" class="hover:text-[#A88B79] transition-colors font-medium">重要提醒</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <section class="text-center mb-10 md:mb-12">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-800 mb-4">嘉義兩天一夜，共創美好回憶</h2>
+            <p class="max-w-3xl mx-auto text-gray-600 text-lg">
+                這是一份為您和家人量身打造的嘉義之旅，從台北士林出發，入住新悦花園酒店，享受美食與親子設施，並為媽媽慶祝生日，讓旅程充滿溫馨與樂趣！
+            </p>
+        </section>
+
+        <section id="day1" class="mb-12 md:mb-16 scroll-mt-24">
+            <h3 class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-800">第一天：2025年08月23日 (星期六)</h3>
+            <p class="text-center max-w-2xl mx-auto text-gray-600 mb-8">
+                首日旅程以舒適與親子同樂為主軸，從台北啟程，直奔嘉義新悦花園酒店，享受悠閒的飯店設施，並為媽媽溫馨慶生。
+            </p>
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🚗</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">07:00 AM - 啟程 (台北士林出發)</h4>
+                    </div>
+                    <p class="text-gray-600 mb-2">交通工具：私人豪華房車 x2</p>
+                    <div class="bg-amber-50 border-l-4 border-amber-400 p-4 rounded-md">
+                        <p class="text-amber-800 font-medium">📌 行程提醒：</p>
+                        <p class="text-amber-700 text-sm">記得提前準備小孩的零食、飲料以及旅行所需物品，並確認車上娛樂設施或玩具，讓小孩旅途順利。</p>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🍽️</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">12:00 PM - 午餐 (海鮮餐廳)</h4>
+                    </div>
+                    <p class="text-gray-600">地點：沿途適合的海鮮餐廳（視路程安排而定），享用新鮮美味的海產。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🏨</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">03:00 PM - 入住新悦花園酒店</h4>
+                    </div>
+                    <p class="text-gray-600">地址：嘉義市東區保順路69號。辦理入住手續，稍作休息。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">👨‍👩‍👧‍👦</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">03:30 PM - 使用飯店設施</h4>
+                    </div>
+                    <details class="mb-2">
+                        <summary class="font-medium text-gray-700 cursor-pointer hover:text-[#A88B79]">點擊查看設施選項</summary>
+                        <ul class="list-disc list-inside text-gray-600 mt-2 ml-4 space-y-1">
+                            <li>15:40-16:15 體適能活動</li>
+                            <li>17:00-17:30 瘋狂泡泡</li>
+                            <li>17:15-17:30 新悦藏寶圖</li>
+                            <li>兒童沙坑</li>
+                            <li>熊寶貝足球場</li>
+                            <li>新悅幸福小火車</li>
+                        </ul>
+                    </details>
+                    <p class="text-gray-600 text-sm">多樣化的設施選擇，讓全家大小都能找到樂趣。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🎂</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">06:00 PM - 晚餐 (頤粵軒 - 新悦花園酒店)</h4>
+                    </div>
+                    <p class="text-gray-600 mb-2">餐廳：飯店內的「頤粵軒」中式粵菜。</p>
+                    <p class="text-gray-600 mb-2">推薦：適合全家口味的套餐或特別定制菜單。</p>
+                    <p class="text-gray-700 font-bold">✨ 重點：家人們溫馨幫媽媽慶祝生日，留下難忘回憶！</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🌙</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">08:00 PM - 晚間活動</h4>
+                    </div>
+                    <details class="mb-2">
+                        <summary class="font-medium text-gray-700 cursor-pointer hover:text-[#A88B79]">點擊查看活動選項</summary>
+                        <ul class="list-disc list-inside text-gray-600 mt-2 ml-4 space-y-1">
+                            <li>小菁英俱樂部</li>
+                            <li>極速寶貝賽車場</li>
+                            <li>旋轉木馬</li>
+                            <li>飯店內休閒活動：如KTV、桌遊等（視飯店提供設施）</li>
+                        </ul>
+                    </details>
+                    <p class="text-gray-600 mb-2">散步於酒店花園：晚餐後，可以全家一起在酒店內的花園或周圍散步，舒緩一天的疲勞。</p>
+                    <div class="bg-blue-50 border-l-4 border-blue-400 p-4 rounded-md mt-4">
+                        <p class="text-blue-800 font-medium">✨ 睡前準備：</p>
+                        <p class="text-blue-700 text-sm">準備小孩的睡眠需求，確保大家都能早點休息，為第二天的活動做好準備。</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="day2" class="mb-12 md:mb-16 scroll-mt-24">
+            <h3 class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-800">第二天：2025年08月24日 (星期日)</h3>
+            <p class="text-center max-w-2xl mx-auto text-gray-600 mb-8">
+                第二天的行程以嘉義特色美食與舒適返程為主，讓大家在美食的滿足中，為這次愉快的家族之旅畫上完美句點。
+            </p>
+            <div class="space-y-6">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🍞</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">08:00 AM - 早餐 (飯店內)</h4>
+                    </div>
+                    <p class="text-gray-600 mb-2">地點：新悦花園酒店內。</p>
+                    <p class="text-gray-600">選項：09:30-09:45 熊爸見面會 (若時間允許，可一同參與)。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">👋</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">10:00 AM - 退房並離開</h4>
+                    </div>
+                    <p class="text-gray-600">整理行李，辦理退房手續，準備前往下一站。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🍲</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">11:30 AM - 中午餐 (林聰明沙鍋魚頭)</h4>
+                    </div>
+                    <p class="text-gray-600 mb-2">地點：林聰明沙鍋魚頭（嘉義著名餐廳）。</p>
+                    <p class="text-gray-600">餐點：林聰明的沙鍋魚頭鍋、鴨頭等都是嘉義的代表美食，味道鮮美、份量足，適合一家大小共餐。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3"> highway</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">01:30 PM - 出發北上</h4>
+                    </div>
+                    <p class="text-gray-600">行程安排：餐後休息一下，準備返回台北。途中可根據需求安排適當的休息停留，讓大人小孩都能舒適地回程。</p>
+                </div>
+
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <div class="flex items-center mb-3">
+                        <span class="text-2xl mr-3">🏡</span>
+                        <h4 class="text-xl font-semibold text-[#A88B79]">06:00 PM - 安全抵達台北</h4>
+                    </div>
+                    <p class="text-gray-600">預計下午6點左右回到台北，順利結束這次的家族之旅。</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tips" class="mb-12 md:mb-16 scroll-mt-24">
+            <h3 class="text-2xl md:text-3xl font-bold text-center mb-8 text-gray-800">旅程總結與重要提醒</h3>
+            <p class="text-center max-w-2xl mx-auto text-gray-600 mb-8">
+                這次嘉義之旅的安排兼顧了家庭成員的需求，旨在提供一個輕鬆愉快的體驗。以下是一些您在旅途中可考慮的重點：
+            </p>
+            <div class="bg-orange-50 border-l-4 border-orange-400 p-6 rounded-lg shadow-md max-w-2xl mx-auto">
+                <div class="flex items-center mb-3">
+                    <span class="text-3xl mr-4">💡</span>
+                    <h4 class="text-xl font-semibold text-orange-800">確保旅途愉快順暢</h4>
+                </div>
+                <ul class="list-disc list-inside text-orange-700 space-y-2">
+                    <li>**孩童需求：** 隨時留意孩子們的精神狀態，適時安排休息或小點心。</li>
+                    <li>**生日驚喜：** 再次確認媽媽生日慶祝的細節，確保給予一個難忘的體驗。</li>
+                    <li>**飯店設施：** 充分利用新悦花園酒店的豐富設施，讓孩子們玩得盡興。</li>
+                    <li>**彈性調整：** 雖然有詳細規劃，但實際行程可依家人狀況彈性調整，以舒適為最高原則。</li>
+                    <li>**交通安全：** 確保兩輛豪華房車的駕駛員都能充分休息，行車安全第一。</li>
+                </ul>
+            </div>
+            <p class="text-center max-w-3xl mx-auto text-gray-600 mt-8">
+                希望這份詳盡的行程規劃能幫助您和家人享受一個充滿歡聲笑語的嘉義之旅！祝您旅途愉快！
+            </p>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 mt-12 md:mt-16">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500 text-sm">
+            &copy; 2025 家族旅遊規劃. All Rights Reserved.
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Smooth scrolling for navigation links
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
